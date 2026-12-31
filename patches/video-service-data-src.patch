@@ -1,0 +1,13 @@
+diff --git a/backend/app/services/video_service.py b/backend/app/services/video_service.py
+--- a/backend/app/services/video_service.py
++++ b/backend/app/services/video_service.py
+@@ -1164,7 +1164,8 @@
+         stream_urls_list = []
+         source_elements = video_elem.find_all('source') if video_elem else []
+         for source_ele in source_elements:
+-            source_url = source_ele.get('src', '')
++            # 源站 <source> 改为懒加载 data-src，兼容 src/data-src
++            source_url = source_ele.get('src') or source_ele.get('data-src') or source_ele.get('data-source') or ''
+             if not source_url:
+                 continue
+             size = source_ele.get('size', '') + "p" if source_ele.get('size') else "unknown"
